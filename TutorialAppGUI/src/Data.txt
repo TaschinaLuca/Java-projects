@@ -1,0 +1,6 @@
+Coding in C++,Adi,20,26,https://www.geeksforgeeks.org/java/static-methods-vs-instance-methods-in-java/
+C++ for beginners,Csabby,6,6,https://www.youtube.com/watch?v=5S3pZ87h-FI&list=RD5S3pZ87h-FI&start_radio=1
+tutorial1,Alpachi,20,53,https://codeforces.com/problemset
+C++_for_begginers,Adi,10,27,https://www.tutorialspoint.com/javafx/javafx_colors.htm
+An introdution in C++,xqc,1321,124,https://www.tutorialspoint.com/javafx/javafx_hbox_layout.htm
+Just C++,Ion,12,13,https://jenkov.com/tutorials/javafx/tableview.html

@@ -1,0 +1,5 @@
+Coding in C++,Adi,20,25,https://www.geeksforgeeks.org/java/static-methods-vs-instance-methods-in-java/
+C++ for beginners,Csabby,0,0,https://www.youtube.com/watch?v=5S3pZ87h-FI&list=RD5S3pZ87h-FI&start_radio=1
+tutorial1,Alpachi,20,50,asdadzx
+C++_for_begginers,Adi,10,22,https://www.youtube.com/watch?v=SrOd_GLuW8s&list=RDSrOd_GLuW8s&start_radio=1
+a,a,1,1,asd
