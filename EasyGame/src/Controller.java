@@ -263,37 +263,37 @@ class Controller{
         try{
             scene.setOnKeyReleased(keyEvent -> {
                 if (keyEvent.getCode() == KeyCode.LEFT) {
-                    int newRow = this.CharacterRow - 1, newColumn = this.CharacterColumn;
+                    int newRow = this.CharacterRow, newColumn = this.CharacterColumn - 1;
 
                     if(Valid(newRow, newColumn)){
-                        this.CharacterRow--;
+                        this.CharacterColumn--;
                         this.lastMove = "left";
                         this.BuildGrid();
                     }
                 }
                 else if (keyEvent.getCode() == KeyCode.DOWN) {
-                    int newRow = this.CharacterRow, newColumn = this.CharacterColumn + 1;
+                    int newRow = this.CharacterRow + 1, newColumn = this.CharacterColumn;
 
                     if(Valid(newRow, newColumn)){
-                        this.CharacterColumn++; 
+                        this.CharacterRow++; 
                         this.lastMove = "down";
                         this.BuildGrid();
                     }
                 }
                 else if (keyEvent.getCode() == KeyCode.UP) {
-                    int newRow = this.CharacterRow, newColumn = this.CharacterColumn - 1;
+                    int newRow = this.CharacterRow - 1, newColumn = this.CharacterColumn;
 
                     if(Valid(newRow, newColumn)){
-                        this.CharacterColumn--;
+                        this.CharacterRow--;
                         this.lastMove = "up";
                         this.BuildGrid();
                     }
                 }
                 else if (keyEvent.getCode() == KeyCode.RIGHT) {
-                    int newRow = this.CharacterRow + 1, newColumn = this.CharacterColumn;
+                    int newRow = this.CharacterRow, newColumn = this.CharacterColumn + 1;
 
                     if(Valid(newRow, newColumn)){
-                        this.CharacterRow++;
+                        this.CharacterColumn++;
                         this.lastMove = "right";
                         this.BuildGrid();
                     }
@@ -313,13 +313,13 @@ class Controller{
     public void BuildGrid(){
         this.Map.getChildren().clear();
 
-        if(this.difficulty.equals("Easy")){gridLength = 8; gridWidth = 8;}
-        else if(this.difficulty.equals("Medium")){gridLength = 12; gridWidth = 10;}
-        else {gridLength = 20; gridWidth = 10;}
+        if(this.difficulty.equals("Easy")){gridLength = 10; gridWidth = 10;}
+        else if(this.difficulty.equals("Medium")){gridLength = 10; gridWidth = 30;}
+        else {gridLength = 20; gridWidth = 40;}
 
         if(!this.MapAlreadyBuild)
         {
-            this.MapCopy = new int[gridLength][gridWidth];
+            this.MapCopy = new int[100][100];
             this.CharacterColumn = 0;
             this.CharacterRow = 0;
         }
@@ -363,47 +363,65 @@ class Controller{
             InputStream input11 = getClass().getResourceAsStream("/Images/Tree3.png");
             Image Tree3 = new Image(input11);
 
-            for(int i=0;i<gridLength;i++)
-            for(int j=0;j<gridWidth;j++)
             if(!this.MapAlreadyBuild)
             {
-                MapCopy[i][j] = 0;
-                int RandomNum = (int)(Math.random() * 101);
-                if((RandomNum % 5 == 0 || RandomNum % 11 == 0 || RandomNum % 13 == 0) && (i != 0 || j != 0) && (i != gridLength-1 || j != gridWidth-1))
+                for(int i=0;i<gridLength;i++)
+                for(int j=0;j<gridWidth;j++)
                 {
-                    if(RandomNum % 8 == 0){Map.add(new ImageView(Rock1), i, j); MapCopy[i][j] = 1;}
-                    else if(RandomNum % 8 == 1){Map.add(new ImageView(Rock2), i, j); MapCopy[i][j] = 2;}
-                    else if(RandomNum % 8 == 2 || RandomNum % 8 == 3){Map.add(new ImageView(Tree1), i, j); MapCopy[i][j] = 3;}
-                    else if(RandomNum % 8 == 4 || RandomNum % 8 == 5){Map.add(new ImageView(Tree2), i, j); MapCopy[i][j] = 4;}
-                    else if(RandomNum % 8 == 6){Map.add(new ImageView(Rock3), i, j); MapCopy[i][j] = 5;}
-                    else {Map.add(new ImageView(Tree3), i, j); MapCopy[i][j] = 6;};
+                    MapCopy[i][j] = 0;
+                    int RandomNum = (int)(Math.random() * 101);
+                    if((RandomNum % 5 == 0 || RandomNum % 11 == 0 || RandomNum % 13 == 0) && (i != 0 || j != 0) && (i != gridLength-1 || j != gridWidth-1))
+                    {
+                        if(RandomNum % 8 == 0)MapCopy[i][j] = 1;
+                        else if(RandomNum % 8 == 1)MapCopy[i][j] = 2;
+                        else if(RandomNum % 8 == 2 || RandomNum % 8 == 3)MapCopy[i][j] = 3;
+                        else if(RandomNum % 8 == 4 || RandomNum % 8 == 5)MapCopy[i][j] = 4;
+                        else if(RandomNum % 8 == 6) MapCopy[i][j] = 5;
+                        else MapCopy[i][j] = 6;
+                    }
+                    else 
+                    {
+                        if(RandomNum % 6 == 0 && i != this.gridLength - 1 && j != this.gridWidth - 1)this.MapCopy[i][j] = -1;
+                    }
                 }
-                else 
-                {
-                    if(RandomNum % 6 == 0 && i != this.gridLength - 1 && j != this.gridWidth - 1){this.Map.add(new ImageView(Flowers), i, j); this.MapCopy[i][j] = -1;}
-                    else if(i != this.CharacterRow - 1 || j != this.CharacterColumn - 1)
-                    this.Map.add(new ImageView(Space), i, j);
-                }
-            }
-            else 
-            {
-                if(this.MapCopy[i][j] == -1)Map.add(new ImageView(Flowers), i, j);
-                else if(this.MapCopy[i][j] == 1)Map.add(new ImageView(Rock1), i, j);
-                else if(this.MapCopy[i][j] == 2)Map.add(new ImageView(Rock2), i, j);
-                else if(this.MapCopy[i][j] == 3)Map.add(new ImageView(Tree1), i, j);
-                else if(this.MapCopy[i][j] == 4)Map.add(new ImageView(Tree2), i, j);
-                else if(this.MapCopy[i][j] == 5)Map.add(new ImageView(Rock3), i, j);
-                else if(this.MapCopy[i][j] == 6)Map.add(new ImageView(Tree3), i, j);
-                else if(i != this.CharacterRow || j != this.CharacterColumn)
-                this.Map.add(new ImageView(Space), i, j);if(this.MapCopy[i][j] == 5)Map.add(new ImageView(Rock3), i, j);
             }
 
-            this.MapAlreadyBuild = true;
-            if(this.lastMove.equals("right"))Map.add(new ImageView(CharacterFromRight), this.CharacterRow, this.CharacterColumn);
-            else if(this.lastMove.equals("left"))Map.add(new ImageView(CharacterFromLeft), this.CharacterRow, this.CharacterColumn);
-            else Map.add(new ImageView(CharacterFromFront), this.CharacterRow, this.CharacterColumn);
+            //Generate grid depending on the position of the character's position
+            int leftmost_j = this.CharacterColumn-10, rightmost_j = this.CharacterColumn+10;
+            int leftmost_i = this.CharacterRow-5, rightmost_i = this.CharacterRow+5;
+            if(leftmost_j < 0){rightmost_j -= leftmost_j; leftmost_j = 0;}
+            if(rightmost_j >= this.gridWidth)
+            {
+                if(leftmost_j > 0)leftmost_j = Math.max(0, leftmost_j - (rightmost_j - this.gridWidth));
+                rightmost_j = this.gridWidth - 1;
+            }
+
+            if(leftmost_i < 0){rightmost_i -= leftmost_i; leftmost_i = 0;}
+            if(rightmost_i >= this.gridLength)
+            {
+                if(leftmost_i > 0)leftmost_i = Math.max(0, leftmost_i - (rightmost_i - this.gridLength));
+                rightmost_i = this.gridLength - 1;
+            }
+
+            for(int i=leftmost_i;i<=rightmost_i;i++)
+            for(int j=leftmost_j;j<=rightmost_j;j++)
+            {   
+                if(this.MapCopy[i][j] == -1)Map.add(new ImageView(Flowers), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 1)Map.add(new ImageView(Rock1), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 2)Map.add(new ImageView(Rock2), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 3)Map.add(new ImageView(Tree1), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 4)Map.add(new ImageView(Tree2), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 5)Map.add(new ImageView(Rock3), j-leftmost_j, i-leftmost_i);
+                else if(this.MapCopy[i][j] == 6)Map.add(new ImageView(Tree3), j-leftmost_j, i-leftmost_i);
+                else if(i != this.CharacterRow || j != this.CharacterColumn)this.Map.add(new ImageView(Space), j-leftmost_j, i-leftmost_i);
+            }
             
-            this.Map.add(new ImageView(Trophy), gridLength - 1, gridWidth - 1);
+            this.MapAlreadyBuild = true;
+            if(this.lastMove.equals("right"))Map.add(new ImageView(CharacterFromRight), this.CharacterColumn-leftmost_j, this.CharacterRow-leftmost_i);
+            else if(this.lastMove.equals("left"))Map.add(new ImageView(CharacterFromLeft), this.CharacterColumn-leftmost_j, this.CharacterRow-leftmost_i);
+            else Map.add(new ImageView(CharacterFromFront), this.CharacterColumn-leftmost_j, this.CharacterRow-leftmost_i);
+            if(rightmost_j == this.gridWidth - 1 && rightmost_i == this.gridLength - 1)this.Map.add(new ImageView(Trophy), gridWidth - 1 - leftmost_j, gridLength - 1 - leftmost_i);
+
         }catch(Exception ex){
             System.out.println("The image wasn't found !");
         }
