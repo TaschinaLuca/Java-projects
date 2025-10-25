@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="EasyGame">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/temp-package/EasyGame.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../../../../Kit/javafx-sdk-17.0.16" />
+    </SOURCES>
+    <jarDirectory url="file://$PROJECT_DIR$/../../../../Kit/javafx-sdk-17.0.16" recursive="false" type="SOURCES" />
+  </library>
+</component>

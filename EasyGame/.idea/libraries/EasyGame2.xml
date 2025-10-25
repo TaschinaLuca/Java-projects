@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="EasyGame2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/app/EasyGame.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
