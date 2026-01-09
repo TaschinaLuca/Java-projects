@@ -1,1 +1,1 @@
-Some simple java begginer programs.
+Some simple java beginner programs.
